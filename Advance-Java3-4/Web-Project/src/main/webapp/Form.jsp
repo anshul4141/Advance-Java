@@ -10,37 +10,58 @@
 
 	<div align="center">
 
-		<form>
+		<h1>User Form</h1>
 
-			First Name <input type="text" name="firstName" value=""
-				placeholder="enter you first name">
-				<br>
-				<br>
-			Last Name <input type="text" name="lastName" value=""
-				placeholder="enter you last name">
-				<br>
-				<br>
-			Login <input type="email" name="login" value=""
-				placeholder="enter you email">
-			    <br>
-				<br>
-			Password <input type="password" name="password" value=""
-				placeholder="enter you password">
-			    <br>
-				<br>
-			DOB <input type="date" name="dob" value="">
-			    <br>
-				<br>
-			Gender <select name="gender">
-			           <option value="">-----select-----</option>
-			           <option value="Male">Male</option>
-			           <option value="Female">Female</option>
-			           <option value="Other">Other</option>
-			       </select>
-			    <br>
-				<br>
-			<input type="submit" name="operation" value="save">
-			       
+		<form action="GetForm.jsp">
+
+			<table>
+
+				<tr>
+					<th>First Name</th>
+					<td><input type="text" name="firstName" value=""
+						placeholder="enter you first name"></td>
+				</tr>
+
+				<tr>
+					<th>Last Name</th>
+					<td><input type="text" name="lastName" value=""
+						placeholder="enter you last name"></td>
+				</tr>
+
+				<tr>
+					<th>Login</th>
+					<td><input type="email" name="login" value=""
+						placeholder="enter you email"></td>
+				</tr>
+
+				<tr>
+					<th>Password</th>
+					<td><input type="password" name="password" value=""
+						placeholder="enter you password"></td>
+				</tr>
+
+				<tr>
+					<th>DOB</th>
+					<td><input type="date" name="dob" value=""></td>
+				</tr>
+
+				<tr>
+					<th>Gender</th>
+					<td><select name="gender">
+							<option value="">-----select-----</option>
+							<option value="Male">Male</option>
+							<option value="Female">Female</option>
+							<option value="Other">Other</option>
+					</select></td>
+				</tr>
+
+				<tr>
+					<th></th>
+					<td><input type="submit" name="operation" value="save"></td>
+				</tr>
+
+			</table>
+
 		</form>
 
 	</div>
