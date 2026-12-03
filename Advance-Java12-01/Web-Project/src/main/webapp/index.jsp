@@ -6,7 +6,15 @@
 </head>
 <body>
 
-<h1>Hello World</h1>
+	<div align="center">
+
+		<h1>
+
+			<a href="WelcomeCtl">Click to enter Web Site</a>
+
+		</h1>
+
+	</div>
 
 </body>
 </html>

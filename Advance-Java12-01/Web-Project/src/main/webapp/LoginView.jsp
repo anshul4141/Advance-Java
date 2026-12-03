@@ -1,5 +1,3 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,6 +5,7 @@
 <title>Insert title here</title>
 </head>
 <body>
+	<%@ include file="Header.jsp"%>
 	<%
 	String _succ = (String) request.getAttribute("successMsg");
 	String _err = (String) request.getAttribute("errorMsg");
@@ -43,6 +42,6 @@
 		</form>
 
 	</div>
-
+	<%@ include file="Footer.jsp"%>
 </body>
 </html>
