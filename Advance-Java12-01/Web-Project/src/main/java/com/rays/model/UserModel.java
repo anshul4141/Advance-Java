@@ -11,6 +11,31 @@ import com.rays.util.JDBCDataSource;
 
 public class UserModel {
 
+	public int nextPk() {
+
+		Connection conn = null;
+		int pk = 0;
+
+		try {
+
+			conn = JDBCDataSource.getConnection();
+
+			PreparedStatement pstmt = conn.prepareStatement("select max(id) from st_user");
+
+			ResultSet rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				pk = rs.getInt(1);
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
+		return pk + 1;
+	}
+
 	public int add(UserBean bean) {
 
 		Connection conn = null;
@@ -29,7 +54,7 @@ public class UserModel {
 
 			PreparedStatement pstmt = conn.prepareStatement("INSERT INTO ST_USER VALUES(?, ?, ?, ?, ?, ?)");
 
-			pstmt.setInt(1, bean.getId());
+			pstmt.setInt(1, nextPk());
 			pstmt.setString(2, bean.getFirstName());
 			pstmt.setString(3, bean.getLastName());
 			pstmt.setString(4, bean.getLogin());

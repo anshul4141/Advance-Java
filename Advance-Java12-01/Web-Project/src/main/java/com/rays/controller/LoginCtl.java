@@ -9,6 +9,9 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.rays.bean.UserBean;
+import com.rays.model.UserModel;
+
 @WebServlet("/LoginCtl")
 public class LoginCtl extends HttpServlet {
 
@@ -28,11 +31,15 @@ public class LoginCtl extends HttpServlet {
 			throws ServletException, IOException {
 
 		System.out.println("in do post method");
+		UserModel model = new UserModel();
+		UserBean bean = new UserBean();
 
 		String login = request.getParameter("login");
 		String password = request.getParameter("password");
 
-		if (login.equals("admin@gmail.com") && password.equals("admin")) {
+		bean = model.authenticate(login, password);
+
+		if (bean != null) {
 			System.out.println("user login successfully");
 			request.setAttribute("successMsg", "user login successfully");
 		} else {
