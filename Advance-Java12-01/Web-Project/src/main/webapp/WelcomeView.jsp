@@ -8,7 +8,8 @@
 	<%@ include file="Header.jsp"%>
 	<div align="center">
 
-		<h1>Welcome to my Web Application</h1>
+		<h1>
+			Welcome to my Web Application<%=userBean != null ? "(" + userBean.getFirstName() + ")" : ""%></h1>
 
 	</div>
 	<%@ include file="Footer.jsp"%>
