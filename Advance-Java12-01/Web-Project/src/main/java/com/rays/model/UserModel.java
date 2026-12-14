@@ -215,6 +215,12 @@ public class UserModel {
 
 	}
 
+	public UserBean forgotPassword(String login) {
+
+		return findByLogin(login);
+
+	}
+
 	public UserBean authenticate(String login, String password) {
 
 		UserBean bean = findByLogin(login);

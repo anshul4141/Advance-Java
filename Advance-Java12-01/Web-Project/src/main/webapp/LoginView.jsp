@@ -37,6 +37,11 @@
 					<td><input type="submit" name="operation" value="SignIn"></td>
 				</tr>
 
+				<tr>
+					<th></th>
+					<td><a href="ForgotPasswordCtl">forgot your password ?</a></td>
+				</tr>
+
 			</table>
 
 		</form>
