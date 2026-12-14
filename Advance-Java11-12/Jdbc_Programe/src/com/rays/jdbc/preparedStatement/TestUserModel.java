@@ -17,13 +17,16 @@ public class TestUserModel {
 		UserModel model = new UserModel();
 		UserBean bean = new UserBean();
 
-		List<UserBean> list = model.search(bean);
+//		bean.setFirstName("r");
+		bean.setLastName("Sharma");
 		
+		List<UserBean> list = model.search(bean, 1, 5);
+
 		System.out.println("list size: " + list.size());
-		
+
 		Iterator<UserBean> it = list.iterator();
-		
-		while(it.hasNext()) {
+
+		while (it.hasNext()) {
 			bean = it.next();
 			System.out.println(bean.getId());
 			System.out.println(bean.getFirstName());
