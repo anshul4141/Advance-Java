@@ -25,46 +25,60 @@
 			<%=errorMsg != null ? errorMsg : ""%>
 		</h2>
 
-		<table border="1px" width="100%">
+		<form action="UserListCtl" method="post">
+			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 
-			<tr style="background: skyblue;">
-				<th>S No.</th>
-				<th>First Name</th>
-				<th>Last Name</th>
-				<th>Login</th>
-				<th>DOB</th>
-			</tr>
+			<table>
+				<tr>
+					<th>First Name</th>
+					<td><input type="text" name="firstName" value=""
+						placeholder="search by firstName"></td>
+					<td><input type="submit" name="operation" value="search"></td>
+				</tr>
+			</table>
 
-			<%
-			while (it.hasNext()) {
-				UserBean bean = it.next();
-			%>
+			<table border="1px" width="100%">
 
-			<tr align="center" style="background: lightgrey;">
-				<td><%=index++%></td>
-				<td><%=bean.getFirstName()%></td>
-				<td><%=bean.getLastName()%></td>
-				<td><%=bean.getLogin()%></td>
-				<td><%=bean.getDob()%></td>
-			</tr>
-			<%
-			}
-			%>
+				<tr style="background: skyblue;">
+					<th>S No.</th>
+					<th>First Name</th>
+					<th>Last Name</th>
+					<th>Login</th>
+					<th>DOB</th>
+				</tr>
 
-		</table>
+				<%
+				while (it.hasNext()) {
+					UserBean bean = it.next();
+				%>
 
-		<table width="100%">
+				<tr align="center" style="background: lightgrey;">
+					<td><%=index++%></td>
+					<td><%=bean.getFirstName()%></td>
+					<td><%=bean.getLastName()%></td>
+					<td><%=bean.getLogin()%></td>
+					<td><%=bean.getDob()%></td>
+				</tr>
+				<%
+				}
+				%>
 
-			<tr>
-				<td><input type="submit" name="operation" value="previous"
-					disabled></td>
-				<td align="center"><input type="submit" name="operation"
-					value="delete" disabled></td>
-				<td align="right"><input type="submit" name="operation"
-					value="next" disabled></td>
-			</tr>
+			</table>
 
-		</table>
+			<table width="100%">
+
+				<tr>
+					<td><input type="submit" name="operation"
+						<%=pageNo == 1 ? "disabled" : ""%> value="previous"></td>
+					<td align="center"><input type="submit" name="operation"
+						value="delete" disabled></td>
+					<td align="right"><input type="submit" name="operation"
+						value="next" <%=list.size() < 5 ? "disabled" : ""%>></td>
+				</tr>
+
+			</table>
+
+		</form>
 
 	</div>
 
