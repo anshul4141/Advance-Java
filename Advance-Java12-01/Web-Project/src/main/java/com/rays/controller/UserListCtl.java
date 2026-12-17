@@ -43,6 +43,7 @@ public class UserListCtl extends HttpServlet {
 			throws ServletException, IOException {
 
 		String op = request.getParameter("operation");
+		String[] ids = request.getParameterValues("ids");
 
 		System.out.println("op == " + op);
 
@@ -62,6 +63,18 @@ public class UserListCtl extends HttpServlet {
 		if (op.equals("search")) {
 			pageNo = 1;
 			bean.setFirstName(request.getParameter("firstName"));
+			bean.setLastName(request.getParameter("lastName"));
+		}
+
+		if (op.equals("delete")) {
+			if (ids != null && ids.length > 0) {
+				for (String id : ids) {
+					model.delete(Integer.parseInt(id));
+				}
+				request.setAttribute("succesMsg", "record deleted successfuly");
+			} else {
+				request.setAttribute("errorMsg", "select at least one record to delete");
+			}
 		}
 
 		List<UserBean> list = model.search(bean, pageNo, pageSize);
