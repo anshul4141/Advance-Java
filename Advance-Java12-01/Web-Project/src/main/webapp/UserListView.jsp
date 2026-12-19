@@ -53,6 +53,7 @@
 					<th>Last Name</th>
 					<th>Login</th>
 					<th>DOB</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -68,6 +69,7 @@
 					<td><%=bean.getLastName()%></td>
 					<td><%=bean.getLogin()%></td>
 					<td><%=bean.getDob()%></td>
+					<td><a href="UserCtl?id=<%=bean.getId()%>">Edit</a></td>
 				</tr>
 				<%
 				}
@@ -81,7 +83,8 @@
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%> value="previous"></td>
 					<td align="center"><input type="submit" name="operation"
-						value="delete"></td>
+						value="delete"
+						onclick="return confirm('Are you sure you want to delete this record?')"></td>
 					<td align="right"><input type="submit" name="operation"
 						value="next" <%=list.size() < 5 ? "disabled" : ""%>></td>
 				</tr>

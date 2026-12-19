@@ -21,7 +21,7 @@
 		<%=userBean.getFirstName()%></h2>
 
 	<a href="LoginCtl?operation=logout">Logout</a> |
-	<a href="#">Add User</a> |
+	<a href="UserCtl">Add User</a> |
 	<a href="UserListCtl">User List</a> |
 
 	<%
