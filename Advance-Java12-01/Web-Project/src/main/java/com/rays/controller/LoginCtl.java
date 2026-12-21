@@ -12,9 +12,45 @@ import javax.servlet.http.HttpSession;
 
 import com.rays.bean.UserBean;
 import com.rays.model.UserModel;
+import com.rays.util.ServletUtility;
 
 @WebServlet("/LoginCtl")
 public class LoginCtl extends HttpServlet {
+
+	public boolean validate(HttpServletRequest request) {
+
+		boolean pass = true;
+
+		if (request.getParameter("login") == null || request.getParameter("login").equals("")) {
+			request.setAttribute("login", "login is required");
+			pass = false;
+		} else if (!request.getParameter("login").endsWith("@gmail.com")) {
+			request.setAttribute("login", "email is invalid format");
+			pass = false;
+		}
+
+		if (request.getParameter("password") == null || request.getParameter("password").equals("")) {
+			request.setAttribute("password", "password is required");
+			pass = false;
+		}
+
+		return pass;
+
+	}
+
+	@Override
+	protected void service(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		System.out.println("in service method: " + request.getMethod());
+
+		if (request.getMethod().equals("POST") && validate(request) == false) {
+			ServletUtility.forward("LoginView.jsp", request, response);
+			return;
+		}
+
+		super.service(request, response);
+	}
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
